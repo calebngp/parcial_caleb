@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definición del Producto o Servicio - Ñande Menú</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            color: var(--black);
+            line-height: 1.5;
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--black);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--black);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .contact-btn {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 12px 24px;
+            border: 1px solid var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border-radius: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .login-btn {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        .contact-btn:hover {
+            background-color: var(--white);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .login-btn:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .hero {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 130px 0 72px;
+            text-align: center;
+            border-bottom: 1px solid var(--black);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 24px;
+            font-weight: 400;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 760px;
+            margin: 0 auto 36px;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 16px 32px;
+            border: 1px solid var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            display: inline-block;
+            transition: all 0.2s ease;
+            margin: 8px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--white);
+            color: var(--black);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .secondary-btn {
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            color: var(--black);
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--black);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 26px;
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 34px 26px;
+            border: 1px solid var(--black);
+            transition: all 0.2s ease;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover {
+            background-color: var(--black);
+            color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            color: var(--black);
+            margin-bottom: 16px;
+        }
+
+        .feature-card:hover .feature-icon,
+        .feature-card:hover h3 {
+            color: var(--white);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 1.12rem;
+        }
+
+        .how-it-works {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .how-it-works .section-title,
+        .how-it-works .section-description {
+            color: var(--white);
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 260px;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .step-number {
+            background-color: var(--white);
+            color: var(--black);
+            width: 58px;
+            height: 58px;
+            border: 1px solid var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+        }
+
+        .step h3 {
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .readme-section {
+            background-color: var(--white);
+        }
+
+        .readme-viewer {
+            border: 1px solid var(--black);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            padding: 28px;
+            background-color: #fafafa;
+            overflow-x: auto;
+        }
+
+        .readme-content {
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        .readme-content h1,
+        .readme-content h2,
+        .readme-content h3 {
+            margin: 1.2rem 0 0.7rem;
+            line-height: 1.3;
+        }
+
+        .readme-content p,
+        .readme-content ul,
+        .readme-content ol {
+            margin: 0.7rem 0;
+        }
+
+        .readme-content code {
+            background: #efefef;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-family: "Courier New", monospace;
+            font-size: 0.92em;
+        }
+
+        .readme-content pre {
+            background: #111;
+            color: #f5f5f5;
+            padding: 14px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .readme-content pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.95rem;
+            padding: 22px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            .contact-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="/" class="logo">Ñande<span>Menú</span></a>
+            <div class="header-actions">
+                <a href="/" class="contact-btn login-btn">Inicio</a>
+                <a href="#readme-preview" class="contact-btn login-btn">Ver T1 aquí</a>
+                <a href="/definicion-del-producto-o-servicio/descargar-t1" class="contact-btn">Descargar T1</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Definición del producto o servicio</h1>
+            <p>Página pública para la revisión académica de Ñande Menú. Desde acá se accede únicamente al documento de la Etapa 1 en formato Markdown.</p>
+            <div>
+                <a href="/definicion-del-producto-o-servicio/descargar-t1" class="cta-btn secondary-btn">
+                    <i class="fas fa-download"></i> Descargar T1.md
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Resumen del entregable</h2>
+            <p class="section-description">Este contenido documenta la propuesta de valor de Ñande Menú para landing page y chatbot, incluyendo público objetivo, problema, propuesta de valor y preguntas frecuentes.</p>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-store"></i></div>
+                    <h3>Producto</h3>
+                    <p>Ñande Menu: plataforma de menús digitales para restaurantes, bares y cafeterías.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Objetivo</h3>
+                    <p>Digitalizar la presentación del menú y mejorar la experiencia del cliente final.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Enfoque chatbot</h3>
+                    <p>La FAQ está preparada para alimentar respuestas automáticas claras y rápidas.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Acceso para el profesor</h2>
+            <p class="section-description">Con un solo link puede visualizar y descargar la documentación solicitada.</p>
+
+            <div class="steps">
+                <article class="step">
+                    <div class="step-number">1</div>
+                    <h3>Entrar a la landing</h3>
+                    <p>Ruta: <code>/definicion-del-producto-o-servicio</code>.</p>
+                </article>
+
+                <article class="step">
+                    <div class="step-number">2</div>
+                    <h3>Ver T1.md</h3>
+                    <p>Disponible en esta misma página, sin abrir pestañas nuevas.</p>
+                </article>
+
+                <article class="step">
+                    <div class="step-number">3</div>
+                    <h3>Descargar archivos</h3>
+                    <p>Descarga directa del archivo <code>Tareas/T1.md</code>.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="readme-section" id="readme-preview">
+        <div class="container">
+            <h2 class="section-title">T1 Previsualizado</h2>
+            <p class="section-description">Vista del archivo <code>Tareas/T1.md</code> renderizada en la misma landing.</p>
+            <article class="readme-viewer">
+                <div id="readme-content" class="readme-content">Cargando T1...</div>
+            </article>
+        </div>
+    </section>
+
+    <p class="footer-note">Ñande Menú · Entrega académica Etapa 1</p>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        (function loadReadmePreview() {
+            const content = document.getElementById('readme-content');
+            fetch('/definicion-del-producto-o-servicio/ver-t1')
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error('No se pudo cargar T1.');
+                    }
+                    return response.text();
+                })
+                .then((markdown) => {
+                    content.innerHTML = marked.parse(markdown);
+                })
+                .catch(() => {
+                    content.textContent = 'No se pudo previsualizar T1 en este momento.';
+                });
+        })();
+    </script>
+</body>
+</html>

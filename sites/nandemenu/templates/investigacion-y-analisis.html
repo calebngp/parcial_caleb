@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigación y análisis - Ñande Menú</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root { --black: #000; --white: #fff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { color: var(--black); line-height: 1.5; overflow-x: hidden; background-color: var(--white); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--black);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .logo { font-size: 20px; font-weight: 600; color: var(--black); letter-spacing: -0.5px; text-decoration: none; }
+        .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+        .contact-btn {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 12px 24px;
+            border: 1px solid var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border-radius: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .login-btn { background-color: var(--white); color: var(--black); }
+        .contact-btn:hover { background-color: var(--white); color: var(--black); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .login-btn:hover { background-color: var(--black); color: var(--white); }
+
+        .hero {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 130px 0 72px;
+            text-align: center;
+            border-bottom: 1px solid var(--black);
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 24px; font-weight: 400; letter-spacing: -1px; line-height: 1.1; }
+        .hero p { font-size: 1.1rem; max-width: 760px; margin: 0 auto 36px; font-weight: 300; }
+
+        .cta-btn {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 16px 32px;
+            border: 1px solid var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            display: inline-block;
+            transition: all 0.2s ease;
+            margin: 8px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover { background-color: var(--white); color: var(--black); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+        .secondary-btn { background-color: var(--white); border: 1px solid var(--black); color: var(--black); }
+        .secondary-btn:hover { background-color: var(--black); color: var(--white); }
+
+        section { padding: 80px 0; border-bottom: 1px solid var(--black); }
+        .section-title { text-align: center; margin-bottom: 26px; font-size: 2.5rem; font-weight: 400; letter-spacing: -1px; }
+        .section-description { max-width: 800px; margin: 0 auto 40px; text-align: center; font-size: 1.05rem; font-weight: 300; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 40px; }
+        .feature-card {
+            background-color: var(--white);
+            padding: 34px 26px;
+            border: 1px solid var(--black);
+            transition: all 0.2s ease;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover { background-color: var(--black); color: var(--white); transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+        .feature-icon { font-size: 28px; color: var(--black); margin-bottom: 16px; }
+        .feature-card:hover .feature-icon, .feature-card:hover h3 { color: var(--white); }
+        .feature-card h3 { margin-bottom: 12px; color: var(--black); font-weight: 500; font-size: 1.12rem; }
+
+        .readme-viewer {
+            border: 1px solid var(--black);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            padding: 28px;
+            background-color: #fafafa;
+            overflow-x: auto;
+        }
+
+        .readme-content { font-size: 0.98rem; line-height: 1.7; }
+        .readme-content h1, .readme-content h2, .readme-content h3 { margin: 1.2rem 0 0.7rem; line-height: 1.3; }
+        .readme-content p, .readme-content ul, .readme-content ol { margin: 0.7rem 0; }
+        .readme-content code { background: #efefef; padding: 2px 6px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 0.92em; }
+        .readme-content pre { background: #111; color: #f5f5f5; padding: 14px; border-radius: 10px; overflow-x: auto; }
+        .readme-content pre code { background: transparent; padding: 0; color: inherit; }
+
+        .footer-note { text-align: center; font-size: 0.95rem; padding: 22px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+            .header-actions { gap: 8px; }
+            .contact-btn { padding: 10px 16px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="/" class="logo">Ñande<span>Menú</span></a>
+            <div class="header-actions">
+                <a href="/" class="contact-btn login-btn">Inicio</a>
+                <a href="#t2-preview" class="contact-btn login-btn">Ver T2 aquí</a>
+                <a href="/investigacion-y-analisis/descargar-t2" class="contact-btn">Descargar T2</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Investigación y análisis</h1>
+            <p>Etapa 2: análisis de landing pages reales relacionadas a Ñande Menu, incluyendo estructura, flujo y buenas prácticas aplicables al propio proyecto.</p>
+            <div>
+                <a href="/investigacion-y-analisis/descargar-t2" class="cta-btn secondary-btn">
+                    <i class="fas fa-download"></i> Descargar T2.md
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Resumen de la investigación</h2>
+            <p class="section-description">Se analizaron 3 landings reales del sector, evaluando organización del contenido, lógica del flujo y al menos una buena práctica por cada caso.</p>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>3 sitios reales</h3>
+                    <p>Incluye nombre del sitio y URL de cada landing analizada.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sitemap"></i></div>
+                    <h3>Análisis de estructura</h3>
+                    <p>Se revisa cómo está organizada cada página y si el flujo es lógico.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Buenas prácticas</h3>
+                    <p>Cada práctica se explica con su valor y cómo aplicarla en la landing de Ñande Menu.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="t2-preview">
+        <div class="container">
+            <h2 class="section-title">T2 Previsualizado</h2>
+            <p class="section-description">Vista del archivo <code>Tareas/T2.md</code> renderizada en esta misma página.</p>
+            <article class="readme-viewer">
+                <div id="t2-content" class="readme-content">Cargando T2...</div>
+            </article>
+        </div>
+    </section>
+
+    <p class="footer-note">Ñande Menú · Entrega académica Etapa 2</p>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        (function loadT2Preview() {
+            const content = document.getElementById('t2-content');
+            fetch('/investigacion-y-analisis/ver-t2')
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error('No se pudo cargar T2.');
+                    }
+                    return response.text();
+                })
+                .then((markdown) => {
+                    content.innerHTML = marked.parse(markdown);
+                })
+                .catch(() => {
+                    content.textContent = 'No se pudo previsualizar T2 en este momento.';
+                });
+        })();
+    </script>
+</body>
+</html>
